@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عدسة — منضدة بصريات: الصورة والمسافة والتكبير | Eng Amer Karim · AK125</title>
+<meta name="description" content="حاسبة عدسة رقيقة برسم أشعة حي: البعد البؤري، مسافة الجسم، مسافة الصورة، والتكبير — على منضدة بصريات.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Eng Amer Karim","identifier":"AK125","url":"https://eng-amer-karim.vercel.app/","sameAs":["https://github.com/amerkarim114-hab","https://www.youtube.com/@Elfolazy","https://www.instagram.com/amer_karim181","https://cv-amer.vercel.app/"]}
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:#0b1016;color:#e6eef5;line-height:1.7}
+a{color:#6ec6ff}
+header.top{position:sticky;top:0;z-index:20;background:rgba(11,16,22,.93);border-bottom:1px solid #1d2a36;backdrop-filter:blur(8px)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.topbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}
+.logo{width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9fe0ff,#1b6fa8 70%);box-shadow:0 2px 8px rgba(27,111,168,.4)}
+.brand small{display:block;font-weight:600;font-size:11.5px;color:#93a7b8;letter-spacing:.3px}
+nav.main{margin-inline-start:auto;display:flex;gap:6px;flex-wrap:wrap}
+nav.main a{text-decoration:none;color:#d7e3ec;font-size:13.5px;font-weight:700;padding:7px 12px;border-radius:9px;border:1px solid #1d2a36;background:#101821}
+nav.main a:hover{background:#16222d;border-color:#2c4557}
+button.snd{border:1px solid #1d2a36;background:#101821;border-radius:9px;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:#d7e3ec}
+button.snd[aria-pressed="true"]{background:#1b6fa8;color:#fff;border-color:#1b6fa8}
+section{padding:34px 0}
+h2{font-size:24px;margin:0 0 6px}
+p.lead{color:#93a7b8;margin:0 0 18px;font-size:15px}
+.card{background:#101821;border:1px solid #1d2a36;border-radius:16px;box-shadow:0 8px 26px rgba(0,0,0,.4);padding:18px}
+#sceneWrap{border-radius:18px;overflow:hidden;border:1px solid #1d2a36}
+#sceneCanvas{display:block;width:100%;height:430px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}#sceneCanvas{height:310px}}
+label.row{display:block;margin:0 0 14px}
+label.row span{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;color:#d7e3ec;margin-bottom:4px}
+label.row b{color:#6ec6ff;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:#2f9fd6}
+.out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kpi{background:#0b1016;border:1px solid #1d2a36;border-radius:12px;padding:10px 12px}
+.kpi em{display:block;font-style:normal;font-size:12px;color:#93a7b8;font-weight:700}
+.kpi b{font-size:19px;color:#6ec6ff;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:7px 8px;border-bottom:1px solid #1d2a36;text-align:start}
+th{background:#141e28;font-size:12.5px;color:#93a7b8}
+td{font-variant-numeric:tabular-nums}
+.note{font-size:12.5px;color:#93a7b8}
+footer{border-top:1px solid #1d2a36;margin-top:20px;padding:22px 0;color:#93a7b8;font-size:13px}
+footer .fw{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap topbar">
+  <div class="brand"><span class="logo"></span><span>عدسة<small>Eng Amer Karim · AK125</small></span></div>
+  <nav class="main"><a href="#bench">المنضدة</a><a href="#table">جدول القياسات</a><a href="#how">إزاي بيحسب</a></nav>
+  <button class="snd" id="sndBtn" aria-pressed="false">الصوت: مقفول</button>
+</div></header>
+
+<section id="bench"><div class="wrap">
+  <h2>منضدة بصريات</h2>
+  <p class="lead">حرّك مسافة الجسم والبعد البؤري، وشوف الصورة بتتكوّن فين — حقيقية مقلوبة أو تقديرية معدولة — بأشعتها على المنضدة.</p>
+  <div id="sceneWrap"><canvas id="sceneCanvas"></canvas></div>
+  <div class="grid" style="margin-top:16px">
+    <div class="card">
+      <label class="row"><span>مسافة الجسم do (سم) <b id="vDo">30</b></span><input id="inDo" type="range" min="2" max="80" step="0.5" value="30"></label>
+      <label class="row"><span>البعد البؤري f (سم) <b id="vF">10</b></span><input id="inF" type="range" min="4" max="30" step="0.5" value="10"></label>
+      <div class="out">
+        <div class="kpi"><em>مسافة الصورة di</em><b id="oDi">—</b></div>
+        <div class="kpi"><em>التكبير m</em><b id="oM">—</b></div>
+      </div>
+      <p class="note" style="margin:12px 0 0" id="note"></p>
+    </div>
+    <div class="card">
+      <div class="out">
+        <div class="kpi"><em>نوع الصورة</em><b id="oType">—</b></div>
+        <div class="kpi"><em>الاتجاه</em><b id="oDir">—</b></div>
+        <div class="kpi"><em>قوة العدسة (ديوبتر)</em><b id="oP">—</b></div>
+        <div class="kpi"><em>ارتفاع الصورة (سم)</em><b id="oH">—</b></div>
+      </div>
+      <p class="note" style="margin:12px 0 0">ارتفاع الجسم ثابت 6 سم — عشان تشوف التكبير بعينك على المنضدة.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="table"><div class="wrap">
+  <h2>جدول القياسات</h2>
+  <p class="lead">نفس البعد البؤري عند مسافات مختلفة — عشان تشوف الفرق بين الحقيقي والتقديري.</p>
+  <div class="card"><table><thead><tr><th>do (سم)</th><th>di (سم)</th><th>m</th><th>النوع</th></tr></thead><tbody id="tbl"></tbody></table></div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>إزاي بيحسب</h2>
+  <div class="card">
+    <p style="margin:0 0 8px">معادلة العدسة الرقيقة: <b>1/f = 1/do + 1/di</b> → <b>di = f·do / (do − f)</b></p>
+    <p style="margin:0 0 8px">التكبير: <b>m = −di / do</b> — الإشارة السالبة معناها صورة مقلوبة.</p>
+    <p style="margin:0 0 8px">قوة العدسة: <b>P = 100 / f</b> بالديوبتر لما f بالسنتيمتر.</p>
+    <p class="note" style="margin:0">لو do &lt; f الصورة تقديرية ومعدولة وبتتكوّن في نفس ناحية الجسم (زي العدسة المكبرة).</p>
+  </div>
+</div></section>
+
+<footer><div class="wrap fw"><div>Eng Amer Karim · AK125</div><div><a href="#bench">فوق ↑</a></div></div></footer>
+
+<script>
+(function(){
+  "use strict";
+  var errs=[]; window.addEventListener("error",function(e){errs.push(String(e.message));});
+  var st={do:30,f:10,H:6};
+  var el=function(id){return document.getElementById(id);};
+  function fmt(x,d){ return (Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d); }
+
+  function calc(doV,fV){
+    var d=doV!==undefined?doV:st.do, f=fV!==undefined?fV:st.f;
+    if(Math.abs(d-f)<1e-9) return {di:Infinity,m:Infinity,real:false,virtual:false,type:"مفيش صورة (الجسم في البؤرة)"};
+    var di=(f*d)/(d-f);
+    var m=-di/d;
+    return {di:di,m:m,real:di>0,virtual:di<0,type:di>0?"حقيقية":"تقديرية"};
+  }
+
+  function paint(){
+    var c=calc();
+    el("vDo").textContent=fmt(st.do,1);
+    el("vF").textContent=fmt(st.f,1);
+    el("oDi").textContent=isFinite(c.di)?fmt(Math.abs(c.di),2)+" سم":"∞";
+    el("oM").textContent=isFinite(c.m)?fmt(c.m,3):"—";
+    el("oType").textContent=c.type;
+    el("oDir").textContent=!isFinite(c.m)?"—":(c.m<0?"مقلوبة":"معدولة");
+    el("oP").textContent=fmt(100/st.f,2)+" D";
+    el("oH").textContent=isFinite(c.m)?fmt(Math.abs(c.m)*st.H,2):"—";
+    el("note").textContent = !isFinite(c.di) ? "الجسم عند البؤرة بالظبط — الأشعة بتطلع متوازية ومفيش صورة." :
+      (c.di>0 ? "الصورة حقيقية على مسافة "+fmt(c.di,1)+" سم في الناحية التانية، وبتتشاف على شاشة." :
+       "الصورة تقديرية على مسافة "+fmt(Math.abs(c.di),1)+" سم في نفس ناحية الجسم — زي العدسة المكبرة.");
+    var rows=[];
+    [10,15,20,30,40,60].forEach(function(dv){
+      var r=calc(dv,st.f);
+      rows.push("<tr><td>"+dv+"</td><td>"+(isFinite(r.di)?fmt(Math.abs(r.di),2):"∞")+"</td><td>"+(isFinite(r.m)?fmt(r.m,2):"—")+"</td><td>"+r.type+"</td></tr>");
+    });
+    el("tbl").innerHTML=rows.join("");
+    drawScene(performance.now());
+  }
+
+  /* scene: optics bench with rays */
+  var sc=el("sceneCanvas"), sx=sc.getContext("2d");
+  function drawScene(ts){
+    var dpr=window.devicePixelRatio||1,w=sc.clientWidth,h=sc.clientHeight;
+    if(sc.width!==Math.round(w*dpr)||sc.height!==Math.round(h*dpr)){ sc.width=Math.round(w*dpr); sc.height=Math.round(h*dpr); }
+    sx.setTransform(dpr,0,0,dpr,0,0); sx.clearRect(0,0,w,h); sx.direction="ltr";
+    var wall=sx.createLinearGradient(0,0,0,h*0.74);
+    wall.addColorStop(0,"#101a24"); wall.addColorStop(1,"#0b1016");
+    sx.fillStyle=wall; sx.fillRect(0,0,w,h*0.74);
+    /* bench table */
+    sx.fillStyle="#2b3540"; sx.fillRect(0,h*0.74,w,h*0.26);
+    sx.fillStyle="#3a4652"; sx.fillRect(0,h*0.74,w,7);
+    /* optical rail with scale */
+    var railY=h*0.74;
+    sx.fillStyle="#1a242e"; sx.fillRect(w*0.03,railY-8,w*0.94,8);
+    sx.strokeStyle="rgba(147,167,184,0.35)"; sx.lineWidth=1;
+    for(var t2=0;t2<=28;t2++){ var tx=w*0.05+t2*(w*0.90/28); sx.beginPath(); sx.moveTo(tx,railY-8); sx.lineTo(tx,railY-8+(t2%4===0?7:4)); sx.stroke(); }
+    /* axis */
+    var ax=h*0.44, lensX=w*0.5;
+    sx.strokeStyle="rgba(110,198,255,0.20)"; sx.lineWidth=1; sx.setLineDash([5,5]);
+    sx.beginPath(); sx.moveTo(0,ax); sx.lineTo(w,ax); sx.stroke(); sx.setLineDash([]);
+    var c=calc();
+    var diAbs=isFinite(c.di)?Math.abs(c.di):st.do;
+    var span=Math.max(st.do,diAbs,st.f*1.4,20);
+    var ppc=(w*0.42)/span;
+    var objH=Math.min(h*0.22, 6*ppc*1.6);
+    /* lens */
+    var lensH=Math.max(h*0.20,objH*1.9);
+    sx.fillStyle="rgba(110,198,255,0.14)"; sx.strokeStyle="#6ec6ff"; sx.lineWidth=2.5;
+    sx.beginPath(); sx.ellipse(lensX,ax,w*0.015,lensH/2,0,0,Math.PI*2); sx.fill(); sx.stroke();
+    /* lens holder */
+    sx.fillStyle="#3a4652"; sx.fillRect(lensX-3,ax+lensH/2,w*0.005+3,railY-8-(ax+lensH/2));
+    /* focal marks */
+    [-1,1].forEach(function(sgn){
+      var fx=lensX+sgn*st.f*ppc;
+      sx.fillStyle="#93a7b8"; sx.beginPath(); sx.arc(fx,ax,3.5,0,Math.PI*2); sx.fill();
+      sx.fillStyle="#7d8f9e"; sx.font="11px Tahoma, Arial"; sx.textAlign="center"; sx.textBaseline="top";
+      sx.fillText("F", fx, ax+6);
+    });
+    /* object */
+    var objX=lensX-st.do*ppc, tipY=ax-objH;
+    sx.strokeStyle="#f2b134"; sx.lineWidth=3.5;
+    sx.beginPath(); sx.moveTo(objX,ax); sx.lineTo(objX,tipY); sx.stroke();
+    sx.fillStyle="#f2b134"; sx.beginPath(); sx.moveTo(objX,tipY-8); sx.lineTo(objX-5,tipY+1); sx.lineTo(objX+5,tipY+1); sx.closePath(); sx.fill();
+    sx.fillStyle="#3a4652"; sx.fillRect(objX-6,ax,12,railY-8-ax);
+    /* image + rays */
+    if(isFinite(c.di)){
+      var imgX=lensX+c.di*ppc, imgH=objH*(-c.m), imgY=ax-imgH;
+      var beyond=1.18;
+      function ext(x1,y1,x2,y2,f){ return [x1+(x2-x1)*f, y1+(y2-y1)*f]; }
+      var col = c.di>0 ? "rgba(74,222,128,0.75)" : "rgba(192,132,252,0.8)";
+      sx.strokeStyle=col; sx.lineWidth=1.6;
+      if(c.di>0){
+        /* ray 1: parallel then through far focus to image tip */
+        sx.beginPath(); sx.moveTo(objX,tipY); sx.lineTo(lensX,tipY); sx.stroke();
+        var e1=ext(lensX,tipY,imgX,imgY,beyond);
+        sx.beginPath(); sx.moveTo(lensX,tipY); sx.lineTo(e1[0],e1[1]); sx.stroke();
+        /* ray 2: through lens centre */
+        sx.beginPath(); sx.moveTo(objX,tipY); sx.lineTo(lensX,ax); sx.stroke();
+        var e2=ext(lensX,ax,imgX,imgY,beyond);
+        sx.beginPath(); sx.moveTo(lensX,ax); sx.lineTo(e2[0],e2[1]); sx.stroke();
+        /* screen */
+        sx.strokeStyle="rgba(230,238,245,0.45)"; sx.lineWidth=3;
+        sx.beginPath(); sx.moveTo(imgX,ax-lensH*0.45); sx.lineTo(imgX,ax+lensH*0.45); sx.stroke();
+      } else {
+        /* rays to lens, then dashed back-extension to virtual image */
+        sx.beginPath(); sx.moveTo(objX,tipY); sx.lineTo(lensX,tipY); sx.stroke();
+        var e3=ext(lensX,tipY,imgX,imgY,beyond+0.25);
+        sx.beginPath(); sx.moveTo(lensX,tipY); sx.lineTo(e3[0],e3[1]); sx.stroke();
+        sx.beginPath(); sx.moveTo(objX,tipY); sx.lineTo(lensX,ax); sx.stroke();
+        var e4=ext(lensX,ax,imgX,imgY,beyond+0.25);
+        sx.beginPath(); sx.moveTo(lensX,ax); sx.lineTo(e4[0],e4[1]); sx.stroke();
+        sx.setLineDash([5,4]); sx.strokeStyle="rgba(192,132,252,0.5)";
+        sx.beginPath(); sx.moveTo(lensX,tipY); sx.lineTo(imgX,imgY); sx.stroke();
+        sx.beginPath(); sx.moveTo(lensX,ax); sx.lineTo(imgX,imgY); sx.stroke();
+        sx.setLineDash([]);
+      }
+      /* image arrow */
+      sx.strokeStyle=c.di>0?"#4ade80":"#c084fc"; sx.lineWidth=3.5;
+      sx.beginPath(); sx.moveTo(imgX,ax); sx.lineTo(imgX,imgY); sx.stroke();
+      sx.fillStyle=c.di>0?"#4ade80":"#c084fc";
+      var dir=imgH>0?-1:1;
+      sx.beginPath(); sx.moveTo(imgX,imgY+dir*8); sx.lineTo(imgX-5,imgY-dir*1); sx.lineTo(imgX+5,imgY-dir*1); sx.closePath(); sx.fill();
+      if(c.di>0){ sx.fillStyle="#3a4652"; sx.fillRect(imgX-6,ax,12,railY-8-ax); }
+    }
+    /* labels */
+    sx.fillStyle="#93a7b8"; sx.font="12px Tahoma, Arial"; sx.textAlign="center"; sx.textBaseline="top";
+    sx.fillText("العدسة", lensX, railY+10);
+    sx.fillText("الجسم", objX, railY+10);
+    if(isFinite(c.di)) sx.fillText(c.di>0?"الصورة (حقيقية)":"الصورة (تقديرية)", lensX+c.di*ppc, railY+26);
+    /* AK125 chip */
+    sx.fillStyle="rgba(11,16,22,0.80)"; sx.fillRect(w*0.03,h*0.04,w*0.27,h*0.072);
+    sx.fillStyle="#6ec6ff"; sx.font="700 "+Math.round(h*0.027)+"px Tahoma, Arial"; sx.textAlign="center"; sx.textBaseline="middle";
+    sx.fillText("Eng Amer Karim · AK125", w*0.165, h*0.076);
+  }
+
+  /* sound */
+  var actx=null, sndOn=false;
+  function ping(){
+    if(!sndOn||!actx) return;
+    var o=actx.createOscillator(), g=actx.createGain();
+    o.type="sine"; o.frequency.value=880;
+    g.gain.value=0.0001; o.connect(g); g.connect(actx.destination);
+    var t=actx.currentTime;
+    g.gain.exponentialRampToValueAtTime(0.06,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+0.18);
+    o.start(t); o.stop(t+0.2);
+  }
+  el("sndBtn").addEventListener("click",function(){
+    sndOn=!sndOn; this.setAttribute("aria-pressed",String(sndOn)); this.textContent=sndOn?"الصوت: شغّال":"الصوت: مقفول";
+    if(sndOn){ if(!actx) actx=new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==="suspended") actx.resume(); ping(); }
+  });
+
+  el("inDo").addEventListener("input",function(){ st.do=parseFloat(this.value); paint(); });
+  el("inF").addEventListener("input",function(){ st.f=parseFloat(this.value); paint(); });
+
+  function loop(ts){ drawScene(ts); requestAnimationFrame(loop); }
+  paint(); requestAnimationFrame(loop);
+  window.addEventListener("resize",function(){ drawScene(performance.now()); });
+
+  window.__adasa={state:st,calc:calc,errors:errs,
+    set:function(d,f){ if(d!==undefined){ st.do=d; el("inDo").value=d; } if(f!==undefined){ st.f=f; el("inF").value=f; } paint(); return calc(); }};
+})();
+</script>
+</body>
+</html>
